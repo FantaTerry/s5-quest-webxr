@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a1119"><title>双 S5 · 空间遥操</title>
+<link rel="stylesheet" href="/style.css"></head>
+<body>
+<header>
+<div class="name"><svg width="36" height="36" viewBox="0 0 40 40" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M4 31V15l10-6 6 4v7l-6 4-5-3" stroke="#52e4bc"/><path d="M36 9v16l-10 6-6-4v-7l6-4 5 3" stroke="#78baff"/></svg><strong>双 S5</strong><span>空间遥操</span></div>
+<nav><button data-mode="fusion" hidden>沉浸预览</button><button data-mode="record" hidden>实机回放</button><button data-mode="sim">双手练习</button><button data-mode="field" hidden>现场反馈</button></nav>
+<a href="/guide.html" target="_blank">操作说明 ↗</a>
+</header>
+<main>
+<section id="stage"><canvas id="scene" width="1600" height="900" tabindex="0"></canvas>
+<div id="load">正在准备相机…</div>
+</section>
+<div class="rail">
+<div id="views"><button data-view="video">三路视频</button><button data-view="space">立体视图</button><button id="reset">回正</button><button id="detail" hidden>查看深度</button></div>
+<div id="player"><button id="play">▶ 播放</button><input type="range" id="time" min="0" max="30" step=".03337" value="14.913"><span id="stamp">14.91 s</span></div>
+<div id="enter"><button id="vr">进入 VR</button><button id="ar">现场透视 AR</button></div>
+</div>
+<div id="help"><span id="hint"></span><span id="device"></span></div>
+</main>
+<script src="registration.js"></script><script src="fusion.js"></script><script src="view.js"></script><script src="app.js"></script>
+</body></html>

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双 S5 · 操作说明</title>
+<style>
+body{max-width:780px;margin:40px auto 80px;padding:0 22px;background:#080f17;color:#deecf6;font:17px/1.8 system-ui,"Microsoft YaHei",sans-serif}
+h1{margin:18px 0 10px}h2{margin:30px 0 8px;color:#7ad5ff;font-size:21px}
+ol{padding-left:1.4em}li{margin:.5em auto}a,b{color:#6cebd2}kbd{color:white;background:#203348;padding:3px 7px;border-radius:5px}
+em{font-style:normal;color:#ffc26f}strong{color:#dcb0ff}p{margin:.5em 0}
+</style></head><body>
+<a href="./">← 双 S5</a><h1>操作说明</h1>
+<p>本地预览。所有入口都关闭了实机输出。请在远离运行设备的空旷位置练习。</p>
+<h2>远程第一人称预览</h2>
+<p>选「沉浸预览」或「融合样例」，点「进入 VR」或在桌面直接查看。视线向下看操作区。顶视视频提供纹理，有效深度点随左右眼分别投影。无深度区域只有平面视频。左下和右下是腕图，瞄点读数是相机光轴深度。按 <kbd>B</kbd> 检查深度采样和模型位置，再按一次返回。</p>
+<p>青、蓝圆环是用关节和标称工具重建的参考位置。<strong>紫色夹爪</strong>是当前手柄请求，松开侧握立即撤销。回放关节不会被手柄改写。腕部原始力包含工具重量和偏置，不能用于判断接触。合成样例会明确标注。播放时可操作，手动拖动进度条会撤销旧目标。</p>
+<h2>先分清画面来源</h2>
+<p><b>实机回放</b> 是兼容旧数据的只读对照入口。视频圆点旁显示该像素邻域的光轴深度。立体视图用关节读数重建至法兰，顶视点云的位置是单姿态估计。没有实测爪距或可用的外力标定。</p>
+<p><b>双手练习</b> 在 05 模型里移动双臂，三机画面随模型更新。选「透视练习 AR」可将虚拟双臂放在桌面。从回放进入透视也会切到练习。</p>
+<p><b>现场反馈</b> 只读取已配置的工位快照。透视里用肉眼看实物，绿点和蓝点分别是左、右末端。<strong>紫色框和连线</strong>表示当前手柄请求。<em>橙色箭头</em>表示经过静态补偿的腕力，数值以牛顿显示，不能据此判定夹紧。标注「合成测试」时两端位置和力均为测试值。</p>
+<h2>Quest 透视配准</h2>
+<ol>
+<li>练习或合成测试请将<a href="./marks.html" target="_blank">四点练习纸</a>按 A4 横向、100% 打印并平铺，1 和 2 靠近自己。核对中间标尺为 100 mm。现场反馈必须换成工位文件指定的四个实测点。</li>
+<li>进入 AR，保持双手柄可见，松开两侧握。用右手柄的射线瞄准提示的点，按下并松开 <kbd>A</kbd>。右手横移约 25 至 35 厘米，重新瞄准同一点，再按 <kbd>A</kbd>。视差不足时再移远些。</li>
+<li>逐点重复。前三点定位，第四点独立检查。偏差超过 15 mm 会重来。数字只反映校验点误差。<kbd>B</kbd> 清除配准。丢失跟踪后需重新配准。</li>
+</ol>
+<h2>两只手独立操作</h2>
+<p>按住对应侧握，平移或转动手柄。扳机连续调小请求爪距。松开侧握即停，换手位再握重新对齐。限速时保持侧握会继续追赶，遇几何限制可反向退回。中断后先恢复跟踪和读数，松开两侧握，再握需要的一侧。</p>
+<p><kbd>Y</kbd> 收放相机小窗。VR 下 <kbd>X</kbd> 切换立体和视频，回放时 <kbd>A</kbd> 播放或暂停。实录不会接受运动输入。透视画面不会录制房间。</p>
+<h2>电脑上预览</h2>
+<p>在「双手练习」中按住 <kbd>Z</kbd> 左手、<kbd>M</kbd> 右手或空格双手，配合 <kbd>WASD</kbd> 平移、<kbd>E / Q</kbd> 升降、<kbd>J / L</kbd> 转腕、<kbd>F / R</kbd> 合开。立体视图可拖动和滚轮缩放。桌面没有摄像头透视。</p>
+</body></html>

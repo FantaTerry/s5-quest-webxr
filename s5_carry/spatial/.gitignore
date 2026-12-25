@@ -1,0 +1,11 @@
+cache/
+checks/
+*.jsonl
+__pycache__/
+*.local.json
+*.bin
+*.zip
+*.mp4
+*.png
+*.jpg
+*.npz

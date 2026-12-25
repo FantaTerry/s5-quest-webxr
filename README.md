@@ -1,5 +1,7 @@
 # S5 · Quest 3 WebXR 双臂仿真
 
+**[第一人称融合视野](s5_carry/spatial/README.md)** 通过 `s5_carry/spatial/start.cmd` 或 `s5_carry/spatial/quest.cmd` 进入。统一显示三机视频、顶视深度点、关节模型、双手请求和腕力。默认提供明确标注的离线合成样例，也支持本地回放目录。仓库不含现场记录和实机执行接口。
+
 入口为 `s5_carry/quest.cmd`。仓库包含浏览器输入、双手映射、仿真和合成回放代码。模型与 XRToolKit 需按下文补齐。这里没有 EDG 实机控制、相机实拍或历史操作记录。
 
 ## 组装

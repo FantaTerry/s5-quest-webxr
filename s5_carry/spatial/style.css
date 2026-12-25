@@ -1,0 +1,19 @@
+*{box-sizing:border-box}html{color-scheme:dark;background:#090f15;color:#eaf2fa;font:15px/1.5 "Microsoft YaHei UI",system-ui,sans-serif}
+body{margin:0}header,.name,nav,.rail,.rail>div,#help{display:flex;align-items:center;gap:10px}
+header{height:72px;padding:0 3vw;justify-content:space-between;border-bottom:1px solid #22303c}
+.name strong{font-size:21px}.name span{font-size:16px;color:#9aadbe}
+a{color:#a9bfce;text-decoration:none}a:hover{color:white}button{font:inherit;font-weight:500;color:#bacbdb;padding:8px 17px;background:transparent;border:1px solid transparent;cursor:pointer;border-radius:9px}
+button:hover{color:#fff;background:#243544}button[aria-pressed=true]{background:#21303d;color:#fff;border-color:#43596a}
+button:disabled{color:#7c8a99;opacity:.76;cursor:default;background:transparent}
+nav button[aria-pressed=true]{color:#8cead1;background:#102923;border-color:#23504a}
+main{margin:auto;padding:14px 0;width:min(96vw,max(700px,calc((100dvh - 213px)*1.77778)))}
+#stage{position:relative;width:100%;background:#0b121b;aspect-ratio:16/9;border-radius:16px;overflow:hidden;outline:1px solid #243849}
+canvas{width:100%;height:100%;display:block;outline:none;touch-action:none}
+#load{position:absolute;inset:0;display:grid;place-items:center;background:#081522a8;font-size:18px;pointer-events:none}
+.rail{margin:14px 0 8px;flex-wrap:wrap;justify-content:space-between}.rail>div{gap:6px}#views{background:#111c26;padding:3px;border-radius:11px}
+#play{min-width:82px;padding:7px}#time{accent-color:#68e0bf;width:clamp(75px,14vw,285px)}#stamp{color:#abbece;font:16px Consolas,monospace;min-width:72px}
+#ar{background:#71efd0;color:#07342a;font-weight:700}#vr,#ar:disabled{border:1px solid #304a5b}#ar:disabled{background:#1a2934;color:#aabecb}
+#help{font-size:14px;color:#adbfce;justify-content:space-between;flex-wrap:wrap}#device{color:#8aa4b8} [hidden]{display:none!important}
+article{max-width:860px;padding:4vh 6vw;margin:auto;font-size:16px;line-height:1.9}
+article h2{color:#91e8cc;font-size:21px}article code{color:#9bd4ff}article a{color:#8acdfa}
+@media(max-width:900px){main{width:96%}button{font-size:13px;padding:6px 9px}.name span{display:none}header{height:60px}nav{gap:2px}}
