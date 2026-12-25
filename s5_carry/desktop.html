@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电脑试操 · 协作搬运 · JAKA S5</title>
+<style>
+:root{color-scheme:dark;--bg:#0d1823;--panel:#132333;--bd:#30475a;--sub:#b7cbdb;--mint:#68e7ca;--warn:#ffca88}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#f5f8fb;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1480px;padding:18px 24px;margin:auto}
+header,.row,.actions,nav,.options,.metrics{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--bd);margin-bottom:16px}
+h1{margin:0;font-size:22px}a{color:var(--mint);text-underline-offset:4px}
+small,p{color:var(--sub);font-size:14px}p{margin:8px 0}
+.tag{color:var(--warn);font-size:14px;background:#342f26;padding:3px 9px;border-radius:6px}
+button,select{cursor:pointer;font:inherit;font-weight:650;padding:8px 18px;border-radius:9px;background:#203449;color:#f4f8fc;border:1px solid #426077}
+button:focus-visible,a:focus-visible,button:hover:not(:disabled){outline:2px solid var(--mint);outline-offset:2px}
+select:disabled,button:disabled{cursor:default;opacity:.48}#start{background:var(--mint);color:#10232c}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 380px;align-items:start;gap:18px}
+figure{margin:0;min-width:0}nav{gap:5px;margin-bottom:10px}
+nav button{font-size:15px;background:transparent;color:var(--sub);padding:6px 14px}
+nav button[aria-pressed=true]{color:#98f5db;background:#22534f;border-color:#357a70}
+#age{margin-left:auto;font-size:14px;color:var(--sub)}
+.scene{border:1px solid var(--bd);border-radius:14px;overflow:hidden;background:#192838;display:grid;place-items:center}
+.scene>*{max-height:calc(100vh - 192px);width:100%;object-fit:contain;min-height:290px}
+figcaption{font-size:14px;color:var(--sub);margin:9px 0}
+aside{background:var(--panel);border:1px solid var(--bd);border-radius:14px;padding:18px}
+h2{margin:0 0 4px;font-size:18px}
+#status{font-size:21px;font-weight:700;color:var(--mint)}
+#status.warn,.warn{color:var(--warn)}
+#hint{min-height:42px;margin:4px 0 10px;color:#e1ebf2}
+.hands{display:grid;gap:9px;grid-template-columns:1fr 1fr}
+.hand{background:#1c3246;border:1px solid transparent;border-radius:9px;padding:10px 11px}
+.hand[data-active=true]{border-color:var(--mint)}
+.hand b{margin-left:8px;color:var(--mint)}
+.hand b.warn{color:var(--warn)}
+.hand strong{display:block;font-size:23px;margin:4px 0;font-variant-numeric:tabular-nums}
+.hand small{display:block;font-size:13px}
+table{border-collapse:collapse;width:100%;text-align:center;margin:13px 0 10px}
+th,td{font-size:15px;padding:5px 0;border-bottom:1px solid var(--bd)}
+th{color:var(--sub);font-weight:550}th:first-child,td:first-child{text-align:left}
+kbd{display:inline-block;font:600 14px/23px system-ui,sans-serif;min-width:26px;text-align:center;border:1px solid #51697e;background:#243b51;padding:0 5px;border-radius:5px;color:#e6f0f7}
+kbd.on{background:var(--mint);color:#0c202a;border-color:var(--mint)}
+.notes{margin-top:12px;border-top:1px solid var(--bd);padding-top:11px}
+@media(max-width:970px){.layout{grid-template-columns:1fr}aside{max-width:600px;width:100%;margin:auto}main{padding:12px}nav button{padding:6px 10px}}
+.options{font-size:15px;color:var(--sub)}
+select{padding:7px 8px;font-size:15px}
+input{vertical-align:-2px;width:16px;height:16px;accent-color:var(--mint)}
+.metrics{gap:0;flex-wrap:nowrap;border-bottom:1px solid var(--bd);padding:10px 0}
+.metrics span{flex:1;white-space:nowrap;font-size:13px;color:var(--sub)}
+.metrics b{font-size:16px;color:var(--mint);font-weight:600;font-variant-numeric:tabular-nums}
+.hand strong{margin:2px 0}
+#hint{min-height:25px}
+#wristLine{padding:5px 7px;margin:6px 0 0;font-size:14px;color:#cbdef4;border-radius:6px;background:#1c3246;font-variant-numeric:tabular-nums}
+#wristLine.warn{color:#ffda9d;background:#733327;font-weight:700}
+#methodNote{color:var(--mint)}
+#notes{padding-top:8px}
+#notes small{line-height:1.4}
+#feedInfo{background:#1c3246;border-radius:7px;color:#d3e3ef;padding:6px 10px;margin:8px 0}
+#modeHint{margin:10px 0 4px;font-weight:650}
+th,td{padding:4px 0}table{margin-top:7px}
+.actions button{padding:8px 12px}
+.options label{white-space:nowrap}
+#poster{width:100%;max-height:550px}
+@media(max-width:650px){.actions,.options{gap:6px}h1{font-size:18px}}
+#meters{display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;color:#9feeda;font-size:14px;font-variant-numeric:tabular-nums}
+#teaching{margin:7px 0;color:#e9f5ff;background:#132f43;border:1px solid #34546a;border-radius:8px;padding:6px 12px;font-variant-numeric:tabular-nums}
+#teach{padding:3px 10px}
+#teach kbd{font-size:12px;line-height:19px;min-width:19px}
+@media(min-width:970px) and (max-height:970px){
+  main{padding:9px 16px}header{padding-bottom:8px;margin-bottom:10px}
+  .scene>*{max-height:calc(100vh - 232px)}aside{padding:11px}
+  .options,.actions,.row{gap:5px}.hand strong{font-size:20px}th,td{padding:2px 0}
+  aside p,.notes{margin:5px 0}#feedInfo{margin:4px 0}.hand{padding:5px 9px}
+  #hint{margin:2px 0}.metrics{padding:5px 0}
+}
+</style>
+</head><body>
+<main>
+<header>
+  <div class="row"><a href="/">返回</a><h1>JAKA S5　/　双臂协作搬运</h1><span class="tag">电脑键盘 · 仅仿真</span></div>
+  <div class="options">
+    <select autocomplete="off" id="mode" aria-label="任务">
+      <option value="press" selected>压板夹抱 A → B</option>
+      <option value="spread">对照 · 同箱张爪</option>
+      <option value="long">大件转运</option>
+      <option value="shelf">货架换格</option>
+      <option value="plain">普通薄板</option>
+      <option value="fixed">对照 · 双凸缘箱</option>
+      <option value="squeeze">对照 · 宽箱张爪</option>
+    </select>
+    <select autocomplete="off" id="variant" aria-label="工位布局"><option value="0">标准</option><option value="1">反向</option></select>
+    <select autocomplete="off" id="method" aria-label="控制方式">
+      <option value="direct">直接跟手</option><option value="A">A · 双手独立</option>
+      <option value="B">B · 单手主导</option><option value="C">C · 协调控制</option>
+    </select>
+    <label><input id="independent" type="checkbox" checked autocomplete="off"> 独立侧握</label>
+    <label><input id="record" type="checkbox" autocomplete="off"> 记录片段</label>
+  </div>
+  <div class="actions"><button id="start">开始</button><button id="reset" disabled>复位</button><button id="stop" disabled>结束</button></div>
+</header>
+<div class="layout">
+<figure>
+  <nav aria-label="观察方式">
+    <button data-view="fusion" aria-pressed="true">融合</button>
+    <button data-view="cameras" aria-pressed="false">三路相机</button>
+    <button data-view="model" aria-pressed="false">完整仿真</button>
+    <button id="teach" aria-label="切换固定示教点参考"><kbd>T</kbd> <span id="teachName">示教参考关</span></button>
+    <span id="age">头部 53° · 左腕 · 右腕</span>
+  </nav>
+  <div class="scene">
+    <img id="poster" src="/frame.jpg" alt="压板夹抱三路相机静态示意">
+    <canvas id="scene" width="1344" height="1056" hidden>需要支持 WebGL 2 的浏览器。</canvas>
+  </div>
+  <div id="teaching" hidden><span id="teachValue"></span><br><small>仿真固定示教点减当前末端，偏航正值为逆时针。参考点不随工件移动。</small></div>
+  <div id="modeHint"></div>
+  <div id="meters"><span id="leftDelta">左臂　—</span><span id="rightDelta">右臂　—</span></div>
+  <figcaption id="caption">压板夹抱静态示意。点击开始后显示所选任务。</figcaption>
+</figure>
+<aside>
+  <div id="status" data-phase="idle" data-view="fusion" role="status">等待开始</div>
+  <p id="hint">点击开始，从未抓持状态进入。</p>
+  <div class="hands">
+    <div class="hand">左臂<b id="leftState">未接管</b><strong id="leftGap">—</strong><small id="leftRequest">开度固定</small><small id="leftForce">接触未知</small></div>
+    <div class="hand">右臂<b id="rightState">未接管</b><strong id="rightGap">—</strong><small id="rightRequest">开度固定</small><small id="rightForce">接触未知</small></div>
+  </div>
+  <p id="wristLine">模拟腕垂向 N　左 未知　右 未知</p>
+  <div class="metrics"><span>手柄距　<b id="handDist">—</b></span><span>末端距　<b id="tcpDist">—</b></span></div>
+  <p id="feedInfo">手柄间距为虚拟输入，末端间距由关节反馈重建。</p>
+  <table aria-label="键位">
+    <thead><tr><th>操作</th><th>左手</th><th>右手</th></tr></thead>
+    <tbody>
+      <tr><td>按住侧握</td><td><kbd>Z</kbd></td><td><kbd>M</kbd></td></tr>
+      <tr><td>前进 / 后退</td><td><kbd>W</kbd> <kbd>S</kbd></td><td><kbd>I</kbd> <kbd>K</kbd></td></tr>
+      <tr><td>向左 / 向右</td><td><kbd>A</kbd> <kbd>D</kbd></td><td><kbd>J</kbd> <kbd>L</kbd></td></tr>
+      <tr><td>升高 / 降低</td><td><kbd>Q</kbd> <kbd>E</kbd></td><td><kbd>U</kbd> <kbd>O</kbd></td></tr>
+      <tr id="jawKeys" hidden><td>合爪 / 张爪</td><td><kbd>F</kbd> <kbd>R</kbd></td><td><kbd>H</kbd> <kbd>Y</kbd></td></tr>
+    </tbody>
+  </table>
+  <p><kbd>空格</kbd> <span id="pairKeys">双握，用左手键同步移动</span></p>
+  <p><kbd>空格</kbd> + <kbd>C</kbd> / <kbd>G</kbd> 双臂聚拢 / 分开</p>
+  <p><kbd>Shift</kbd> 转腕　<kbd>V</kbd> 慢速　<kbd>N</kbd> 微调　<kbd>P</kbd> 标记</p>
+  <p><kbd>X</kbd> 切视图　<kbd>B</kbd> 双松复位　<kbd>Esc</kbd> 结束</p>
+  <div class="notes" id="notes">
+    <h2 id="methodNote"></h2>
+    <p>空格 + Shift + A / D 绕双臂中点转向。Z、M 各自转腕。断流请松键重握。<span id="gripHint"></span></p>
+    <small><span id="graspHint"></span>绿色标线为放置区。接触力为模拟法向合计。腕垂向正为上托，负为下压。两者均不能独立判定承托或落稳。工件仍受重力。结束后可更换任务或控制方式。</small>
+  </div>
+</aside>
+</div>
+</main>
+<script src="/xr_panel.js"></script><script src="/xr_vision.js"></script><script src="/xr_arms.js"></script><script src="/desktop.js"></script>
+</body></html>

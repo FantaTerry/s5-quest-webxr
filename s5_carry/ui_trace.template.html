@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>双 S5 搬运 · 离线接触审计</title>
+<style>
+*{box-sizing:border-box}body{background:#0b1620;color:#e7f2fb;font:15px/1.55 "Microsoft Yahei",sans-serif;margin:0 auto;padding:28px;max-width:1220px;font-variant-numeric:tabular-nums}
+header,section,footer{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+h1{font-size:23px;letter-spacing:1px;margin:0}a{color:#a7d4f2}p,footer{font-size:14px;color:#b6cad9}
+p{margin:10px 0 20px}section,footer{margin:16px 0}strong,b{color:#69e6c8}strong{font-size:17px}
+select,button{font:inherit;color:#f2f7fa;background:#193348;border:1px solid #39617c;padding:6px 14px;border-radius:7px;cursor:pointer}
+button:hover,select:hover{background:#27465f}input{flex:1;min-width:130px;accent-color:#69e6c8;cursor:pointer}
+#stage{display:flex;gap:8px;flex-wrap:wrap}#stage button{padding:4px 10px;font-size:14px}
+button[aria-pressed=true],#play{background:#69e6c8;color:#09242b;border-color:#69e6c8}
+#detail{padding:10px 16px;background:#172c40;color:#dce8f5;border-radius:6px;display:flex;gap:6px 32px;flex-wrap:wrap}
+main{background:#101f2c;border-radius:12px;border:1px solid #304454;overflow-x:auto}
+svg{display:block;width:100%;min-width:810px;cursor:crosshair}
+#position{display:inline-block;min-width:155px;text-align:right}
+@media(max-width:720px){body{padding:12px}section,footer{gap:7px}}
+</style>
+<header><h1>双 S5　<span style="color:#69e6c8">接触与承托</span></h1><select id="scenario" aria-label="选择实验"></select></header>
+<p>以下为真实浏览器运行的仿真记录，按仿真时钟逐包取样。操作时看不到箱底承托和物体真值。双臂竖向合力为负时，两臂正在下压工件。</p>
+<div id="stage"></div>
+<section><button id="play">播放</button><button id="reset">回到开头</button>
+<input type="range" min="0" step="1" id="seek" aria-label="逐帧查看"><span id="position"></span></section>
+<main><svg id="plot" viewBox="0 0 1120 430" aria-label="离台高度、台面支撑与双手承重及法向力时间曲线"></svg></main>
+<div id="detail"></div>
+<footer><span>点击曲线定位，按左右方向键逐帧。法向力大不代表已承重。</span>
+<button id="peak"></button><span><a id="png">查看界面</a>　<a id="summary">结果</a>　<a id="raw">逐帧原始数据</a></span></footer>
+<script>
+"use strict";
+const dataset=/*AUDIT_DATA*/;
+const by=id=>document.getElementById(id);
+const phases={start:"开始",ready:"准备",narrow:"收窄",approach:"进手",close:"施压",squeeze:"张爪施压",lift:"起升",
+ draw:"前抽",transfer:"转运",square:"回正",insert:"送入",lower:"下降",place:"放置",release:"卸压",open:"分离",
+ retreat:"撤手",retract:"撤手",rest:"静置",settle:"等待"};
+const graph=by("plot"),select=by("scenario"),seek=by("seek"),green="#64e9c9",gold="#ffbd6b",blue="#87baff";
+const left=238,right=1092;
+let rows,end,idx=0,play=null,stageButtons;
+for (const [id,v] of Object.entries(dataset))select.add(new Option(v.label,id));
+function svg(tag,props={},text="",parent=graph){
+ const e=document.createElementNS("http://www.w3.org/2000/svg",tag);
+ for(const [k,v] of Object.entries(props))e.setAttribute(k,v);e.textContent=text;parent.append(e);return e;
+}
+const X=t=>left+(right-left)*t/end;
+function draw(){
+ graph.replaceChildren();
+ for(let t=0;t<=end;t+=end<20?2:3){
+    svg("path",{d:"M"+X(t)+" 14 V389",stroke:"#254255"});
+    svg("text",{x:X(t),y:414,"font-size":14,"text-anchor":"middle",fill:"#aac4d6"},t+" s");
+ }
+ const tracks=[
+  ["离台高度　mm",[["工件",green,r=>r[1]]]],
+  ["承托　N",[["台面",blue,r=>r[2]],["双臂竖向合力",green,r=>r[3]+r[4]]]],
+  ["法向力　N",[["左",gold,r=>r[5]],["右",green,r=>r[6]]]]
+ ];
+ tracks.forEach(([title,curves],i)=>{
+    const t=18+i*129,h=107;
+    const values=curves.flatMap(([,_,f])=>rows.map(f));
+    const low=Math.min(0,...values),high=Math.max(1,...values);
+    const Y=value=>t+3+(h-6)*(high-value)/(high-low);
+    svg("path",{d:"M"+left+" "+Y(0)+" H"+right,stroke:"#4a6272"});
+    svg("text",{x:18,y:t+19,"font-size":17,fill:"#f0f4f8","font-weight":600},title);
+    for(const y of [low,high])svg("text",{x:left-10,y:Y(y)+4,"text-anchor":"end","font-size":12,fill:"#9fb5c6"},Math.abs(y)<.05?"0.0":y.toFixed(1));
+    curves.forEach(([name,color,f],j)=>{
+        const line=rows.map(r=>X(r[0]).toFixed(2)+","+Y(f(r)).toFixed(2)).join(" ");
+        svg("polyline",{points:line,stroke:color,"stroke-width":2.3,"stroke-dasharray":i===2&&j===1?"5 6":"none",fill:"none","stroke-linejoin":"round"});
+        svg("text",{x:18,y:t+51+j*28,fill:color,"font-size":15},name);
+        svg("text",{id:"v"+i+j,x:180,y:t+51+j*28,fill:color,"text-anchor":"end","font-size":16,"font-weight":600});
+    });
+ });
+ svg("path",{id:"bar",stroke:"#f5fbff","stroke-width":1.5});
+}
+function show(i){
+ idx=Math.max(0,Math.min(rows.length-1,i));const r=rows[idx];seek.value=idx;
+ const s=v=>Math.abs(v)<.005?"0.00":v.toFixed(2);
+ by("position").textContent=r[0].toFixed(2)+" / "+end.toFixed(2)+" s　#"+r[13];
+ by("bar").setAttribute("d","M"+X(r[0])+" 10 V389");
+ [[r[1]],[r[2],r[3]+r[4]],[r[5],r[6]]].forEach((a,i)=>a.forEach((v,j)=>by("v"+i+j).textContent=s(v)));
+ for(const [name,b] of stageButtons)b.setAttribute("aria-pressed",name===r[14]);
+ by("detail").replaceChildren();
+ for(const label of ["相对起点前 / 左　"+s(r[7]-rows[0][7])+" / "+s(r[8]-rows[0][8])+" mm","偏航　"+s(r[9])+"°","末端距　"+s(r[10])+" mm","左右爪距　"+s(r[11])+" / "+s(r[12])+" mm"]){
+    const e=document.createElement("span");e.textContent=label;by("detail").append(e);
+ }
+}
+function pause(){if(play!==null)cancelAnimationFrame(play);play=null;by("play").textContent="播放"}
+function jump(i){pause();show(i)}
+function nearest(t){
+ let i=rows.findIndex(r=>r[0]>=t);
+ if(i<0)return rows.length-1;
+ if(i&&Math.abs(t-rows[i-1][0])<Math.abs(rows[i][0]-t))i--;
+ return i;
+}
+function setup(){
+ pause();const id=select.value;rows=dataset[id].rows;end=rows.at(-1)[0];seek.max=rows.length-1;
+ by("png").href=(id==="keyboard"?"carry":id)+".png";by("summary").href=id+".json";by("raw").href=id+".jsonl";
+ by("stage").replaceChildren();stageButtons=[];
+ let mid=0;
+ for(const key of new Set(rows.map(r=>r[14]))){
+    const frames=rows.filter(r=>r[14]===key),i=rows.indexOf(frames[Math.floor(frames.length*.5)]);
+    const btn=document.createElement("button");btn.textContent=phases[key]||key;btn.onclick=()=>jump(i);
+    stageButtons.push([key,btn]);by("stage").append(btn);
+    if(key==="transfer")mid=i;
+ }
+ const peak=rows.reduce((i,r,j)=>r[2]>rows[i][2]?j:i,0);
+ by("peak").textContent="台面力采样峰值　"+rows[peak][2].toFixed(2)+" N　↗";
+ by("peak").onclick=()=>jump(peak);
+ draw();show(mid);
+}
+by("play").onclick=()=>{
+ if(play!==null)return pause();
+ if(idx>=rows.length-1)show(0);
+ const origin=performance.now()-1000*rows[idx][0];by("play").textContent="暂停";
+ const step=now=>{
+   show(nearest((now-origin)/1000));
+   if(idx>=rows.length-1)return pause();
+   play=requestAnimationFrame(step);
+ };
+ play=requestAnimationFrame(step);
+};
+by("reset").onclick=()=>jump(0);
+seek.oninput=()=>jump(+seek.value);
+select.onchange=setup;
+graph.onclick=e=>{const x=(e.clientX-graph.getBoundingClientRect().left)*1120/graph.clientWidth;jump(nearest((x-left)/(right-left)*end))};
+document.addEventListener("keydown",e=>{
+ if(e.target===select||!["ArrowLeft","ArrowRight"].includes(e.key))return;
+ e.preventDefault();jump(idx+(e.key==="ArrowRight"?1:-1));
+});
+setup();
+</script></html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>双臂协作搬运 · JAKA S5</title>
+<style>
+:root{color-scheme:dark;--fg:#f5f8fb;--a:#64e4c9;--sub:#b4c8da;--bd:#2c4253}
+*{box-sizing:border-box}body{margin:0;background:#0d1823;color:var(--fg);font:17px/1.54 system-ui,sans-serif}
+main{margin:2vh auto;max-width:1210px;padding:22px}h1{margin:0 0 9px;font-size:30px}
+fieldset{border:0;margin:0;padding:0}legend{font-size:15px;color:var(--sub);margin:0 0 6px}
+#views{display:flex;padding:4px;border:1px solid var(--bd);border-radius:12px;gap:4px;background:#08121c}
+#views button{min-width:0;padding:9px 2px;border-radius:8px;background:none;border:0;color:var(--sub)}
+#views button[aria-pressed=true]{background:#22534f;color:#98f5db}
+#viewnote,#gripnote{font-size:15px;margin:7px 0}#tilt{font-size:15px;margin:0 0 14px;padding:8px}
+#clutch{border-left:3px solid #426377;padding-left:12px;margin-bottom:16px}#clutch label{margin:0;cursor:pointer}
+#scope{color:var(--sub);padding-top:14px;border-top:1px solid var(--bd);margin-top:15px;font-size:15px}
+#scope b{display:block;margin-bottom:5px}#preview{display:flex;justify-content:space-between;font-size:15px;margin-bottom:10px;color:var(--sub)}
+#version{font-variant-numeric:tabular-nums;color:var(--a);font-weight:650}
+#badge{margin-left:12px;border-radius:5px;padding:3px 9px;background:#383326;color:#ffd59a;font-size:14px}
+header,.row{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid var(--bd);padding:0 0 16px;margin-bottom:23px}
+b{color:var(--a)}button,select{font:inherit;font-weight:600;padding:12px;border:1px solid #385166;background:#192c3e;color:var(--fg);border-radius:11px;cursor:pointer}
+button:focus,button:hover,select:focus{outline:3px solid white;outline-offset:2px}button:disabled{opacity:.5}
+select{display:block;width:100%;margin:6px 0 12px}button{flex:1;min-width:135px}#ar{background:var(--a);color:#10212d}
+#desk{display:block;flex:1;min-width:120px;text-align:center;text-decoration:none;padding:12px;border:1px solid #418d87;border-radius:11px;color:var(--a);background:#153334;font-weight:650}#desk:hover,#desk:focus{outline:2px solid var(--a)}
+img{width:100%;display:block;border-radius:14px;border:1px solid var(--bd)}p{color:var(--sub);margin:4px 0 14px}
+label{display:block;margin:11px 0}input{vertical-align:-4px;width:20px;height:20px;accent-color:var(--a)}small{font-size:14px;color:var(--sub)}#msg{color:#ffd59a;font-size:16px;min-height:1em;margin-top:12px}
+#recap{color:var(--a);margin:12px 0}#guide{padding-top:14px;display:grid;gap:8px;grid-template-columns:1fr 1fr;color:var(--sub);font-size:16px}strong{display:inline-block;min-width:74px;color:var(--fg)}
+@media(min-width:880px){#work{display:grid;grid-template-columns:1fr 1.28fr;gap:36px;align-items:start}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pair label{margin:0;font-size:15px;color:var(--sub)}
+.pair select{font-size:16px;padding:10px}
+#mode{font-size:20px}
+#methodHelp{font-size:15px}
+#clutch{margin-bottom:10px}
+#guide{gap:12px;font-size:15px}
+@media(max-width:470px){.pair,#guide{grid-template-columns:1fr}}
+</style></head><body>
+<main>
+<header><div><span id="version">JAKA S5　 /　 双臂协作搬运</span><span id="badge">仅仿真</span></div><small id="online" role="status">正在连接 MuJoCo…</small></header>
+<div id="work"><section>
+<h1>选择搬运任务</h1>
+<select id="mode" autocomplete="off" aria-label="任务">
+<option value="press" selected>压板夹抱 A → B</option>
+      <option value="spread">对照 · 同箱张爪</option>
+      <option value="long">大件转运</option>
+      <option value="shelf">货架换格</option>
+      <option value="plain">普通薄板</option>
+      <option value="fixed">对照 · 双凸缘箱</option>
+      <option value="squeeze">对照 · 宽箱张爪</option>
+    </select>
+<div class="pair"><label>工位布局<select id="variant" autocomplete="off"><option value="0">标准</option><option value="1">反向</option></select></label>
+<label>控制方式<select id="method" autocomplete="off">
+<option value="direct">直接跟手</option><option value="A">A · 双手独立</option>
+<option value="B">B · 单手主导</option><option value="C">C · 协调控制</option></select></label></div>
+<p id="hint"></p>
+<p id="methodHelp"></p>
+<div id="clutch">
+<label><input id="independent" type="checkbox" checked autocomplete="off" aria-describedby="gripnote"> 独立侧握　<small>分别控制同侧手臂</small></label>
+<p id="gripnote" aria-live="polite"></p>
+</div>
+<fieldset><legend>起始视图　 /　 进入后按 X 切换</legend>
+<div id="views">
+<button data-view="fusion" aria-pressed="true">融合</button>
+<button data-view="cameras" aria-pressed="false">三路相机</button>
+<button data-view="model" aria-pressed="false">完整仿真</button>
+</div><p id="viewnote"></p>
+<select id="tilt" aria-label="仿真头部相机俯角"><option value="53">头部下俯 53°　·　模拟安装角</option><option value="18">头部下俯 18°　·　模型原设</option></select>
+</fieldset>
+<div class="row"><button id="ar" hidden>3D 透视</button><button id="go" hidden>3D VR</button><a id="desk" href="/desktop.html">电脑试操</a></div>
+<div id="msg">正在检查浏览器…</div>
+<label><input id="allow" type="checkbox" checked> 自动保存本次受阻和标记片段</label>
+<small>头显首次跟随后记录关键片段，仅存电脑。事件记录不采集摄像头、声音或头显位姿。</small>
+<label><input id="video" type="checkbox" autocomplete="off"> 首次跟手时录 20 秒第一视角</label>
+<small>仅本次 3D 练习，录虚拟左眼画面，含面板。无真实房间、麦克风或摄像头画面。</small>
+<div id="recap"></div>
+</section><section>
+<div id="preview"><span>压板夹抱示意 · 静态预览</span><span>Quest　/　127.0.0.1:8727</span></div>
+<img src="/frame.jpg" alt="压板夹抱示意静态预览，上图为 53° 头部相机，下图为左右腕相机">
+<small>上方为头部相机下俯 53° 的画面，下方依次为左腕、右腕。此图不实时更新。</small>
+<div id="guide">
+<span><strong id="gripkey">同时侧握</strong> 跟手</span><span><strong>食指扳机</strong> <span id="triggerHint">禁用 · 开度固定</span></span>
+<span><strong>X</strong> 切视图，保留进度</span><span><strong>A</strong> 标记当前时刻</span>
+<span><strong>双松 + Y</strong> 任务菜单</span><span><strong>双松 + B</strong> 复位当前任务</span>
+</div><p style="margin-top:15px"><b>开始</b>　保持双手柄跟踪，先松开两侧，再按需侧握。<br><b>3D 菜单</b>　上下拨摇杆，A 确定，Y 返回。<br><b>退出试操</b>　双手松开侧握，长按右手 B 约 1 秒。</p>
+<div id="scope"><b>仅限离线仿真</b>
+压板夹抱与同箱张爪共用 241 mm 普通箱，宽箱张爪使用 392 mm 箱。绿色标线为放置区。<br>短按左摇杆可切换固定示教点 A / B 的偏差显示。数值表示末端与示教点的差，不跟踪工件。<br>青色指示当前爪位，淡紫指示控制目标，橙色表示受限部件。头部相机固定，转头只改变观察方向。<br>
+松侧握停止跟随，工件仍受重力。连续开合模式重握时按提示对齐爪距。接触和力是模拟反馈。腕垂向正为上托，负为下压，不能单独确认抓稳、承托或落台。</div>
+</section></div></main>
+<script src="/xr_panel.js"></script><script src="/xr_vision.js"></script><script src="/xr_arms.js"></script>
+<script src="/xr_capture.js"></script><script src="/xr_input.js"></script></body></html>
